@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ruby Sun — rubysun.life Preview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --white:     #FFFFFF;
+    --bg:        #F7F7F7;
+    --ink:       #1A1A1A;
+    --ink-light: #6B6B6B;
+    --red:       #C8102E;
+    --red-dark:  #A00D24;
+    --grey-lt:   #E5E5E5;
+    --grey-mid:  #AAAAAA;
+    --border:    #E5E5E5;
+    --serif:     Georgia, 'Times New Roman', serif;
+    --sans:      -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 22px; font-weight: 600;
+    color: var(--ink); letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 40px;
+  }
+  .nav-links a {
+    font-family: var(--sans); font-size: 12px; font-weight: 400;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink-light); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--white); background: var(--red);
+    padding: 11px 26px; text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 64px 80px;
+    gap: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-left {}
+  .hero-eyebrow {
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 2px;
+    background: var(--red);
+  }
+  h1.hero-name {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(68px, 9vw, 112px);
+    line-height: 0.95; letter-spacing: -0.02em;
+    color: var(--ink); margin-bottom: 28px;
+  }
+  h1.hero-name em {
+    font-style: italic; color: var(--red);
+  }
+  .hero-divider {
+    width: 60px; height: 2px;
+    background: var(--grey-lt); margin: 28px 0;
+  }
+  .hero-desc {
+    font-size: 17px; line-height: 1.9;
+    color: var(--ink-light); max-width: 480px;
+    margin-bottom: 44px;
+  }
+  .hero-desc strong { color: var(--ink); font-weight: 500; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--white); background: var(--red);
+    padding: 15px 32px; text-decoration: none;
+    border-radius: 4px; transition: background 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--red-dark); }
+
+  .btn-ghost {
+    font-family: var(--sans); font-size: 11px; font-weight: 400;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink); border: 1.5px solid var(--border);
+    padding: 15px 32px; text-decoration: none;
+    border-radius: 4px; transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+
+  .hero-right {
+    position: relative;
+  }
+  .hero-photo-frame {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--bg);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-photo-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .hero-photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--grey-lt) 0%, #D0D0D0 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--grey-mid); font-size: 13px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero-tag-badge {
+    position: absolute; bottom: -16px; left: -16px;
+    background: var(--red); color: var(--white);
+    padding: 20px 28px;
+  }
+  .hero-tag-badge .tag-val {
+    font-family: var(--serif); font-size: 36px; font-weight: 300;
+    line-height: 1; display: block;
+  }
+  .hero-tag-badge .tag-lbl {
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; opacity: 0.8;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 64px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--red);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 20px; height: 2px;
+    background: var(--red);
+  }
+  h2.section-title {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.1; color: var(--ink);
+    margin-bottom: 20px;
+  }
+  h2.section-title em { font-style: italic; color: var(--red); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg); padding: 100px 64px; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .about-text {
+    font-size: 16px; line-height: 1.95;
+    color: var(--ink-light); margin-top: 36px;
+  }
+  .about-text p { margin-bottom: 22px; }
+  .about-text strong { color: var(--ink); font-weight: 500; }
+  .about-text em { font-style: italic; color: var(--red); }
+
+  .identity-stack { display: flex; flex-direction: column; gap: 0; margin-top: 40px; }
+  .identity-item {
+    padding: 26px 28px;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex; align-items: flex-start; gap: 18px;
+    transition: background 0.25s, border-color 0.25s;
+    background: var(--white);
+  }
+  .identity-item:last-child { border-bottom: 1px solid var(--border); }
+  .identity-item:hover { background: var(--ink); }
+  .identity-item:hover .identity-num  { color: var(--red); }
+  .identity-item:hover .identity-title { color: var(--white); }
+  .identity-item:hover .identity-desc  { color: rgba(255,255,255,0.5); }
+
+  .identity-num {
+    font-family: var(--serif); font-size: 14px;
+    color: var(--red); min-width: 22px; padding-top: 2px;
+    transition: color 0.25s;
+  }
+  .identity-title {
+    font-family: var(--serif); font-size: 22px; font-weight: 400;
+    color: var(--ink); margin-bottom: 5px;
+    transition: color 0.25s;
+  }
+  .identity-desc {
+    font-size: 13px; color: var(--ink-light);
+    line-height: 1.6; transition: color 0.25s;
+  }
+
+  /* ── WORK CARDS ── */
+  #work { background: var(--white); }
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 2px; margin-top: 52px;
+  }
+  .card {
+    padding: 48px 36px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    transition: background 0.35s;
+    text-decoration: none; display: block;
+  }
+  .card:hover { background: var(--ink); }
+  .card:hover .card-label { color: var(--red); }
+  .card:hover .card-title { color: var(--white); }
+  .card:hover .card-desc  { color: rgba(255,255,255,0.45); }
+  .card:hover .card-arrow { color: var(--red); }
+
+  .card-icon { font-size: 28px; margin-bottom: 24px; }
+  .card-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 10px; transition: color 0.3s;
+  }
+  .card-title {
+    font-family: var(--serif); font-size: 26px; font-weight: 400;
+    color: var(--ink); margin-bottom: 14px;
+    line-height: 1.2; transition: color 0.3s;
+  }
+  .card-desc {
+    font-size: 14px; color: var(--ink-light);
+    line-height: 1.75; margin-bottom: 28px;
+    transition: color 0.3s;
+  }
+  .card-arrow { font-size: 18px; color: var(--grey-lt); transition: color 0.3s; }
+
+  /* ── CONVERSATIONS ── */
+  #conversations { background: var(--ink); padding: 100px 64px; }
+  #conversations .section-tag { color: var(--red); }
+  #conversations .section-tag::before { background: var(--red); }
+  #conversations h2.section-title { color: var(--white); }
+  #conversations h2.section-title em { color: var(--red); }
+
+  .conv-sub {
+    font-size: 16px; color: rgba(255,255,255,0.5);
+    max-width: 520px; line-height: 1.8; margin-bottom: 52px;
+  }
+  .conv-featured {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 3px solid var(--red);
+    padding: 44px; margin-bottom: 20px;
+  }
+  .conv-badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+    text-transform: uppercase; background: var(--red);
+    color: var(--white); padding: 6px 14px;
+    display: inline-block; margin-bottom: 20px;
+  }
+  .conv-guest {
+    font-family: var(--serif); font-size: 38px;
+    font-weight: 300; color: var(--white); margin-bottom: 8px;
+  }
+  .conv-role {
+    font-size: 13px; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.06em; margin-bottom: 20px;
+  }
+  .conv-topic {
+    font-size: 15px; color: rgba(255,255,255,0.65);
+    line-height: 1.75; max-width: 520px;
+    font-style: italic;
+  }
+  .conv-status {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red); margin-top: 24px;
+  }
+  .conv-coming {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+  }
+  .conv-item {
+    padding: 24px 28px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .conv-item-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.25); margin-bottom: 8px;
+  }
+  .conv-item-name {
+    font-family: var(--serif); font-size: 20px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── STUDIO ── */
+  #studio { background: var(--bg); }
+  .studio-grid {
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 52px;
+  }
+  .studio-text {
+    font-size: 16px; line-height: 1.95; color: var(--ink-light);
+  }
+  .studio-text p { margin-bottom: 18px; }
+  .studio-text strong { color: var(--ink); font-weight: 500; }
+  .studio-note {
+    margin-top: 28px; font-size: 13px; font-style: italic;
+    color: var(--grey-mid); border-left: 2px solid var(--red);
+    padding-left: 16px;
+  }
+  .studio-photos {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .studio-photo {
+    aspect-ratio: 1;
+    background: var(--grey-lt);
+    overflow: hidden;
+  }
+  .studio-photo:nth-child(2) { margin-top: 24px; }
+  .studio-photo:nth-child(4) { margin-top: -24px; }
+  .studio-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .studio-photo-placeholder {
+    width: 100%; height: 100%; min-height: 160px;
+    background: linear-gradient(135deg, #E0E0E0, #C8C8C8);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 56px 64px;
+    border-top: 3px solid var(--red);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 28px;
+  }
+  .footer-name {
+    font-family: var(--serif); font-size: 26px;
+    font-weight: 300; color: var(--white);
+  }
+  .footer-name span { color: var(--red); }
+  .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--red); }
+  .footer-copy {
+    max-width: 1200px; margin: 28px auto 0;
+    font-size: 11px; color: rgba(255,255,255,0.18);
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Ruby Sun</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#conversations">Conversations</a>
+    <a href="#studio">Studio</a>
+    <a href="https://drruby.ai" target="_blank">DrRuby →</a>
+  </div>
+  <a class="nav-cta" href="#work">See My Work</a>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto;padding:0 64px;">
+<section id="hero" style="padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:100vh;gap:80px;padding-top:90px;">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Founder · Longevity Intelligence · Ceramicist</div>
+    <h1 class="hero-name">Ruby<br><em>Sun.</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">
+      I'm building <strong>DrRuby</strong> — an AI that reads your biology and tells you
+      how to age better. I also interview scientists, make ceramics, and think about
+      what it means to live well for a long time.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="https://drruby.ai">Visit DrRuby.ai →</a>
+      <a class="btn-ghost" href="#conversations">Read my conversations</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-frame">
+      <div class="hero-photo-placeholder">Your photo here</div>
+    </div>
+    <div class="hero-tag-badge">
+      <span class="tag-val">15+</span>
+      <span class="tag-lbl">Years in Health & Business</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">About</div>
+        <h2 class="section-title">The person<br>behind <em>DrRuby.</em></h2>
+        <div class="about-text">
+          <p>
+            I spent years watching people — including myself — chase health information
+            that never connected into anything useful. Labs in email inboxes.
+            Wearables that tracked everything but explained nothing.
+            <strong>Data without intelligence.</strong>
+          </p>
+          <p>
+            So I started DrRuby: an AI that integrates your face, your biomarkers,
+            and your lifestyle into one longevity intelligence layer. The entry point
+            is a face scan — <em>30 seconds, no blood draw, immediate insight.</em>
+          </p>
+          <p>
+            I also make ceramics. I find the same question in both —
+            how do we notice what's actually changing in us, before it's too late to act?
+          </p>
+        </div>
+      </div>
+      <div>
+        <div class="identity-stack">
+          <div class="identity-item">
+            <div class="identity-num">01</div>
+            <div>
+              <div class="identity-title">Longevity Builder</div>
+              <div class="identity-desc">Founder & CEO of DrRuby — AI-powered longevity intelligence. Building the face-first entry point into personal health data.</div>
+            </div>
+          </div>
+          <div class="identity-item">
+            <div class="identity-num">02</div>
+            <div>
+              <div class="identity-title">Startup Advisor</div>
+              <div class="identity-desc">I work with selected founders building longevity, AI health, and consumer wellness products. Not for everyone — for the right people.</div>
+            </div>
+          </div>
+          <div class="identity-item">
+            <div class="identity-num">03</div>
+            <div>
+              <div class="identity-title">Ceramicist</div>
+              <div class="identity-desc">I make things with my hands. Clay teaches patience. It's the opposite of a startup, and that's exactly why I do it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-inner">
+    <div class="section-tag">What I'm Building</div>
+    <h2 class="section-title">Three ways to<br><em>go deeper.</em></h2>
+    <div class="cards-grid">
+      <a class="card" href="https://drruby.ai">
+        <div class="card-icon">🧬</div>
+        <div class="card-label">Core Product</div>
+        <div class="card-title">DrRuby AI</div>
+        <div class="card-desc">Scan your face. See your aging signals. Get a personalized longevity protocol. The intelligence layer no one has built yet.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a class="card" href="#conversations">
+        <div class="card-icon">🎙</div>
+        <div class="card-label">Conversations</div>
+        <div class="card-title">Longevity Intelligence</div>
+        <div class="card-desc">I interview scientists, doctors, and founders who are redefining what it means to live well. Each conversation informs how DrRuby thinks.</div>
+        <div class="card-arrow">→</div>
+      </a>
+      <a class="card" href="#studio">
+        <div class="card-icon">🏺</div>
+        <div class="card-label">Studio</div>
+        <div class="card-title">Ceramic Works</div>
+        <div class="card-desc">Things I make with my hands. A slow practice in a fast world. Not for sale yet — this is a long archive.</div>
+        <div class="card-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONVERSATIONS -->
+<section id="conversations">
+  <div class="section-inner">
+    <div class="section-tag">Conversations</div>
+    <h2 class="section-title">Interviews with the people<br><em>redefining longevity.</em></h2>
+    <p class="conv-sub">
+      I talk to scientists, founders, and thinkers building the future of
+      human health. These conversations shape how DrRuby thinks — and how I do.
+    </p>
+    <div class="conv-featured">
+      <div class="conv-badge">First Conversation</div>
+      <div class="conv-guest">Ken Stern</div>
+      <div class="conv-role">Founder, Longevity Project · Host, Century Lives (Stanford) · Author, Healthy to 100</div>
+      <div class="conv-topic">
+        "How strong social ties extend your healthy lifespan — and what that means
+        for the data layer we're building at DrRuby."
+      </div>
+      <div class="conv-status">↳ Coming soon</div>
+    </div>
+    <div class="conv-coming">
+      <div class="conv-item">
+        <div class="conv-item-label">Coming up</div>
+        <div class="conv-item-name">Longevity Scientists</div>
+      </div>
+      <div class="conv-item">
+        <div class="conv-item-label">Coming up</div>
+        <div class="conv-item-name">AI Health Founders</div>
+      </div>
+      <div class="conv-item">
+        <div class="conv-item-label">Coming up</div>
+        <div class="conv-item-name">Clinicians & Researchers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section id="studio">
+  <div class="section-inner">
+    <div class="section-tag">Studio</div>
+    <h2 class="section-title">A slow practice<br><em>in a fast world.</em></h2>
+    <div class="studio-grid">
+      <div>
+        <div class="studio-text">
+          <p>I started making ceramics as a way to think without screens.
+          It became something else — <strong>a practice of noticing how
+          materials change over time.</strong></p>
+          <p>There's something about clay that demands patience. You can't rush it.
+          You fire it and wait. You don't know what you'll get.
+          It turns out this is related to everything else I do.</p>
+          <p>This is not a shop. It's an archive.
+          Some of it may be available one day.</p>
+        </div>
+        <div class="studio-note">— Currently building the collection. Updates via newsletter.</div>
+        <div style="margin-top:36px;">
+          <a class="btn-primary" href="#">Join Newsletter</a>
+        </div>
+      </div>
+      <div class="studio-photos">
+        <div class="studio-photo"><div class="studio-photo-placeholder"></div></div>
+        <div class="studio-photo"><div class="studio-photo-placeholder"></div></div>
+        <div class="studio-photo"><div class="studio-photo-placeholder"></div></div>
+        <div class="studio-photo"><div class="studio-photo-placeholder"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">Ruby <span>Sun</span></div>
+    <div class="footer-links">
+      <a href="https://drruby.ai">DrRuby.ai</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Newsletter</a>
+      <a href="mailto:ruby@drruby.ai">Contact</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Ruby Sun · rubysun.life</div>
+</footer>
+
+</body>
+</html>
